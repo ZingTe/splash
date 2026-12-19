@@ -839,11 +839,11 @@ from its image cache, which decodes again only an image it let go of. The
 cached prefix of a conversation holds its earlier images, so a turn's pixels
 are mostly its new screenshots, however many the conversation holds; the
 engine lets go of the pixels once the start that asked for them staged them.
-The engine reserves up to 256 MiB of RGB across foreground requests and
-another 256 MiB across normal and background requests. Each occurrence
+The engine reserves up to 1 GiB of RGB across foreground requests and
+another 1 GiB across normal and background requests. Each occurrence
 past the restored prefix counts, including repeats. A start needing more
-than 256 MiB returns 400 `limit_exceeded`. For example, 22 uncached
-2048 × 2048 images on Qwen need 264 MiB. If other transfers leave too
+than 1 GiB returns 400 `limit_exceeded`. For example, 86 uncached
+2048 × 2048 images on Qwen need more than 1 GiB. If other transfers leave too
 little room, the server returns 503 `image_staging_busy` with `Retry-After`.
 A token count alone reserves no RGB.
 A request holds its images' data URLs, which the request body budget charges,

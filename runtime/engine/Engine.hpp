@@ -60,7 +60,7 @@ struct EngineConfig final {
   uint32_t imagePatchPixels = ops::kImagePatchPixels;
   // Host RGB reserved across pending starts, separately for Foreground and
   // for all other requests. The model's image buffers have their own claim.
-  uint64_t pixelStagingBytes = 256ULL << 20;
+  uint64_t pixelStagingBytes = 1ULL << 30;
   // Decode time owed for each unit of time a prefill runs while requests of
   // equal or higher priority decode. At 0.5 a stream keeps about a third of
   // its solo rate through a long prefill, which meanwhile takes 1.5x as long;

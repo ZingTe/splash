@@ -437,7 +437,7 @@ class ImageCache:
     pixels, which a request takes (describe)."""
 
     # Cached prepared images.
-    BUDGET_BYTES = 256 * 1024 * 1024
+    BUDGET_BYTES = 1 * 1024 * 1024 * 1024
     # The images it describes without their pixels, a few hundred bytes each.
     DESCRIPTIONS = 4096
 

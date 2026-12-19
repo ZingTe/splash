@@ -558,7 +558,7 @@ memory a lone request lacks.
 
 Before a start takes a lane, the engine reserves space on the host for
 the RGB it requests beyond the restored prefix. Foreground requests share
-256 MiB, and normal and background requests together share another 256 MiB.
+1 GiB, and normal and background requests together share another 1 GiB.
 The reservation covers frames still due as well as pixels received. It ends
 when the lane takes the images or the request ends, including cancellation.
 This limit is separate from the model buffers, frames in transit and the
